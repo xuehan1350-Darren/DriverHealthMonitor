@@ -1,0 +1,253 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f6f1;
+  color: #20241f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(43, 88, 118, 0.16), transparent 32%),
+    linear-gradient(315deg, rgba(181, 75, 53, 0.13), transparent 32%),
+    #f4f6f1;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1180px, calc(100vw - 32px));
+  min-height: 100vh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.8fr);
+  gap: 24px;
+  align-items: center;
+  padding: 28px 0;
+}
+
+.camera-pane,
+.dashboard {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(29, 36, 31, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 18px 48px rgba(25, 33, 28, 0.13);
+}
+
+.camera-pane {
+  overflow: hidden;
+}
+
+.video-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #151a17;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  display: block;
+}
+
+.status-pill {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  max-width: calc(100% - 32px);
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(22, 28, 24, 0.76);
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-pill[data-mode="ok"] {
+  background: rgba(29, 105, 80, 0.86);
+}
+
+.status-pill[data-mode="warn"] {
+  background: rgba(177, 103, 32, 0.9);
+}
+
+.status-pill[data-mode="error"] {
+  background: rgba(162, 54, 45, 0.92);
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 16px;
+}
+
+button,
+select {
+  min-height: 40px;
+  border: 1px solid rgba(28, 36, 30, 0.18);
+  border-radius: 6px;
+  background: #fff;
+  color: #20241f;
+}
+
+button {
+  padding: 0 16px;
+  cursor: pointer;
+  background: #1f513f;
+  color: #fff;
+  border-color: #1f513f;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+select {
+  padding: 0 10px;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #4d574f;
+}
+
+.dashboard {
+  padding: 20px;
+}
+
+.headline {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(29, 36, 31, 0.12);
+}
+
+.headline span,
+.score-grid span,
+.signal-row span {
+  font-size: 13px;
+  color: #687269;
+}
+
+.headline strong {
+  font-size: 36px;
+  line-height: 1;
+  text-transform: capitalize;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px 0 18px;
+}
+
+.score-grid div {
+  border: 1px solid rgba(29, 36, 31, 0.12);
+  border-radius: 8px;
+  padding: 12px;
+  background: #fbfcf8;
+}
+
+.score-grid strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 22px;
+}
+
+.bars {
+  display: grid;
+  gap: 12px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 48px 1fr 44px;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.bar-track {
+  height: 12px;
+  background: #e3e8df;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #2f6f59, #b75d42);
+  transition: width 180ms ease;
+}
+
+.bar-row strong {
+  text-align: right;
+  font-size: 13px;
+}
+
+.signal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.signal-row div {
+  display: grid;
+  gap: 8px;
+}
+
+meter {
+  width: 100%;
+}
+
+.note {
+  margin: 18px 0 0;
+  color: #69746b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .headline strong {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 520px) {
+  .score-grid,
+  .signal-row {
+    grid-template-columns: 1fr;
+  }
+
+  .bar-row {
+    grid-template-columns: 44px 1fr 40px;
+  }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Driver Emotion Monitor</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="camera-pane">
+        <div class="video-wrap">
+          <video id="video" autoplay muted playsinline></video>
+          <canvas id="capture" width="480" height="360" hidden></canvas>
+          <div class="status-pill" id="status">准备启动摄像头</div>
+        </div>
+        <div class="controls">
+          <button id="startBtn" type="button">启动检测</button>
+          <button id="stopBtn" type="button" disabled>停止</button>
+          <label>
+            采样频率
+            <select id="rateSelect">
+              <option value="1200">约 0.8 FPS</option>
+              <option value="800" selected>约 1.2 FPS</option>
+              <option value="500">约 2 FPS</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <div class="headline">
+          <span>综合情绪</span>
+          <strong id="summaryLabel">--</strong>
+        </div>
+
+        <div class="score-grid">
+          <div>
+            <span>压力估计</span>
+            <strong id="stressScore">--</strong>
+          </div>
+          <div>
+            <span>愤怒</span>
+            <strong id="angerScore">--</strong>
+          </div>
+          <div>
+            <span>延迟</span>
+            <strong id="latency">--</strong>
+          </div>
+        </div>
+
+        <div class="bars" id="emotionBars"></div>
+
+        <div class="signal-row">
+          <div>
+            <span>Valence</span>
+            <meter id="valenceMeter" min="-1" max="1" value="0"></meter>
+            <strong id="valenceText">--</strong>
+          </div>
+          <div>
+            <span>Arousal</span>
+            <meter id="arousalMeter" min="-1" max="1" value="0"></meter>
+            <strong id="arousalText">--</strong>
+          </div>
+        </div>
+
+        <p class="note">
+          压力估计是基于 Py-Feat 情绪、valence/arousal 的演示性合成指标，不等同于医学或安全诊断。
+        </p>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

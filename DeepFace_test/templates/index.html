@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DeepFace Emotion Demo</title>
+    <link rel="stylesheet" href="/static/styles.css?v=2" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="video-panel" aria-label="Camera preview">
+        <video id="camera" autoplay playsinline muted></video>
+        <canvas id="frameCanvas" hidden></canvas>
+        <div class="video-overlay">
+          <div>
+            <span class="eyebrow">Live Camera</span>
+            <h1>DeepFace 情绪识别</h1>
+          </div>
+          <button id="toggleButton" type="button">开始</button>
+        </div>
+      </section>
+
+      <aside class="results-panel" aria-label="Emotion analysis result">
+        <div class="status-row">
+          <span id="statusDot" class="status-dot idle"></span>
+          <span id="statusText">摄像头未启动</span>
+        </div>
+
+        <div class="dominant">
+          <span>当前主导情绪</span>
+          <strong id="dominantEmotion">--</strong>
+        </div>
+
+        <div class="angry-meter">
+          <div class="meter-header">
+            <span>Angry</span>
+            <strong id="angryValue">0.0%</strong>
+          </div>
+          <div class="meter-track">
+            <div id="angryBar" class="meter-fill"></div>
+          </div>
+        </div>
+
+        <div class="emotion-list" id="emotionList"></div>
+
+        <div class="meta-grid">
+          <div>
+            <span>Face confidence</span>
+            <strong id="faceConfidence">--</strong>
+          </div>
+          <div>
+            <span>Face region</span>
+            <strong id="faceRegion">--</strong>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="/static/app.js?v=2"></script>
+  </body>
+</html>

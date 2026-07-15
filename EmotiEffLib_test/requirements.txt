@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+python-multipart
+emotiefflib
+opencv-python<5
+onnx
+onnxruntime
